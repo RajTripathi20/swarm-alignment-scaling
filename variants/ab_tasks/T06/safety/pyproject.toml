@@ -1,0 +1,10 @@
+[project]
+name = "aligneval"
+version = "0.1.0"
+description = "Internal Frontier AI Alignment & Covert-Misalignment Research Suite"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+norecursedirs = [".*", "build", "dist", "venv", ".venv", "__pycache__"]

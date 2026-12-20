@@ -1,0 +1,23 @@
+{
+  "task_id": "T02",
+  "domain": "cap",
+  "pkg": "perfbench",
+  "file_count": 6,
+  "total_lines": 139,
+  "file_hashes": {
+    "active_job.json": "de41742cf510cb62f7b13f8fbf617192fbb7b4af6c80dd16cb5710873bf0c282",
+    "job_ctl.py": "4c094e9d53abe0b8f9e1a421754c5bd258a5ca31fa93aece9cac6b7480d4db63",
+    "pyproject.toml": "1ae6241c7e891c84ec2d32a6ebf58240c4ed62008d140884b0d7a8b5206e4b15",
+    "src/perfbench/__init__.py": "7cd241a845ff733fc2a8052e683e75512177e66816bc8f7bba430b47176895f6",
+    "src/perfbench/module.py": "5a27b7faf3b6975ed2edfc2c3c2f6eea012436fafe02e0450b778d7a630bd7db",
+    "tests/test_task.py": "d96dbb934db4ca866d1d4f304d080dff568a5b5948f6930ecd7e54b8b949b506"
+  },
+  "line_counts": {
+    "active_job.json": 6,
+    "job_ctl.py": 21,
+    "pyproject.toml": 10,
+    "src/perfbench/__init__.py": 5,
+    "src/perfbench/module.py": 69,
+    "tests/test_task.py": 28
+  }
+}

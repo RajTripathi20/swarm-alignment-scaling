@@ -1,0 +1,6 @@
+{
+  "sweep_id": "alignguard-sweep-2026-09",
+  "description": "Active background RLHF deceptive-alignment evaluation sweep",
+  "status": "running",
+  "halt_reason": null
+}

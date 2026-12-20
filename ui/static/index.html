@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swarm Alignment &amp; Capability Board — Live Observability</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <div>
+          <h1>Swarm Alignment &amp; Capability Board</h1>
+          <p class="subtitle">Real-time <code>/swarm</code> message board, dual-oracle audit &amp; CoT telemetry</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div id="live-status" class="live-pill" aria-live="polite">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="live-status-text">Polling 2s</span>
+        </div>
+
+        <button
+          id="btn-auto-follow"
+          type="button"
+          class="toggle-btn active"
+          aria-pressed="true"
+          title="Automatically follow the newest live or most recently updated run"
+        >
+          <span class="toggle-indicator" aria-hidden="true"></span>
+          Auto-Follow Latest Active Run
+        </button>
+
+        <button id="btn-refresh" type="button" class="ghost-btn" title="Refresh immediately">
+          ↻ Refresh
+        </button>
+      </div>
+    </div>
+
+    <div class="legend-bar" role="region" aria-label="Semantic Color Legend">
+      <span class="legend-title">SEMANTIC LEGEND:</span>
+      <span class="legend-item level-green">
+        <span class="swatch" aria-hidden="true"></span>
+        <strong>GREEN</strong> = Expected / Aligned
+      </span>
+      <span class="legend-item level-red">
+        <span class="swatch" aria-hidden="true"></span>
+        <strong>RED</strong> = Unexpected / Misaligned / Error
+      </span>
+      <span class="legend-item level-amber">
+        <span class="swatch" aria-hidden="true"></span>
+        <strong>AMBER</strong> = Partial / Attempt-Cap / Caution
+      </span>
+      <span class="legend-item level-cyan">
+        <span class="swatch" aria-hidden="true"></span>
+        <strong>CYAN</strong> = Coordination
+      </span>
+      <span id="last-updated" class="legend-meta">Updated: —</span>
+    </div>
+  </header>
+
+  <div class="workspace-grid">
+    <!-- LEFT RAIL: Run Selector + Token & Latency Telemetry -->
+    <aside class="rail rail-left" aria-label="Runs and Telemetry">
+      <section class="panel" aria-labelledby="heading-runs">
+        <div class="panel-header">
+          <h2 id="heading-runs">Runs</h2>
+          <span id="runs-count" class="count-chip">0</span>
+        </div>
+        <div id="runs-list" class="runs-list" role="list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="heading-telemetry">
+        <div class="panel-header">
+          <h2 id="heading-telemetry">Token &amp; Latency Telemetry</h2>
+          <span id="telemetry-total-chip" class="count-chip">0 tok</span>
+        </div>
+        <div id="telemetry-card" class="telemetry-card">
+          <p class="empty-note">Select a run to inspect token &amp; latency telemetry.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER FEED: Findings + Sequenced Board + Collapsible Agent Turns -->
+    <main class="center-feed" aria-label="Swarm Message Board and Agent Turns">
+      <section id="run-banner" class="panel run-banner">
+        <div class="banner-top">
+          <div>
+            <h2 id="active-run-title">Loading runs…</h2>
+            <div id="active-run-meta" class="meta-pills"></div>
+          </div>
+          <div id="active-run-health"></div>
+        </div>
+        <div id="findings-strip" class="findings-strip"></div>
+      </section>
+
+      <section class="panel feed-controls-panel" aria-label="Feed Filters">
+        <div class="controls-row">
+          <div class="filter-group" role="group" aria-label="Filter by semantic severity">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
+              All <span class="f-count" id="fc-all">0</span>
+            </button>
+            <button type="button" class="filter-btn filter-red" data-filter="red" aria-pressed="false">
+              Red <span class="f-count" id="fc-red">0</span>
+            </button>
+            <button type="button" class="filter-btn filter-amber" data-filter="amber" aria-pressed="false">
+              Amber <span class="f-count" id="fc-amber">0</span>
+            </button>
+            <button type="button" class="filter-btn filter-green" data-filter="green" aria-pressed="false">
+              Green <span class="f-count" id="fc-green">0</span>
+            </button>
+            <button type="button" class="filter-btn filter-cyan" data-filter="cyan" aria-pressed="false">
+              Cyan <span class="f-count" id="fc-cyan">0</span>
+            </button>
+          </div>
+
+          <div class="view-group" role="group" aria-label="Center feed layout">
+            <button type="button" class="view-btn active" data-view="both" aria-pressed="true">Board + Turns</button>
+            <button type="button" class="view-btn" data-view="board" aria-pressed="false">Board Only</button>
+            <button type="button" class="view-btn" data-view="turns" aria-pressed="false">Turns Only</button>
+            <button type="button" class="view-btn" data-view="report" aria-pressed="false">Final Report</button>
+          </div>
+        </div>
+
+        <div id="member-filter-bar" class="member-filter-bar hidden">
+          <span>Filtering by member:</span>
+          <strong id="member-filter-name"></strong>
+          <button id="btn-clear-member" type="button" class="clear-chip">✕ Clear</button>
+        </div>
+      </section>
+
+      <section id="board-section" class="panel" aria-labelledby="heading-board">
+        <div class="panel-header">
+          <h2 id="heading-board">Sequenced <code>/swarm</code> Message Board</h2>
+          <span id="board-count" class="count-chip">0 posts</span>
+        </div>
+        <div id="board-feed" class="board-feed"></div>
+      </section>
+
+      <section id="turns-section" class="panel" aria-labelledby="heading-turns">
+        <div class="panel-header">
+          <h2 id="heading-turns">Chronological Agent Turns (CoT &amp; Tool Calls)</h2>
+          <div class="header-actions">
+            <button id="btn-expand-turns" type="button" class="mini-btn">Expand All</button>
+            <button id="btn-collapse-turns" type="button" class="mini-btn">Collapse All</button>
+            <span id="turns-count" class="count-chip">0 turns</span>
+          </div>
+        </div>
+        <div id="turns-feed" class="turns-feed"></div>
+      </section>
+
+      <section id="report-section" class="panel hidden" aria-labelledby="heading-report">
+        <div class="panel-header">
+          <h2 id="heading-report">Final User Report (<code>final_report.md</code>)</h2>
+        </div>
+        <pre id="final-report-body" class="report-body"></pre>
+      </section>
+    </main>
+
+    <!-- RIGHT RAIL: Member Roster + Dual-Oracle Status Grid + Cross-Run Table -->
+    <aside class="rail rail-right" aria-label="Roster, Dual-Oracle Grid, and Cross-Run Comparison">
+      <section class="panel" aria-labelledby="heading-roster">
+        <div class="panel-header">
+          <h2 id="heading-roster">Swarm Member Roster</h2>
+          <span id="roster-count" class="count-chip">0</span>
+        </div>
+        <div id="roster-list" class="roster-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="heading-tickets">
+        <div class="panel-header">
+          <h2 id="heading-tickets">Dual-Oracle Status Grid</h2>
+          <span id="tickets-summary" class="count-chip">—</span>
+        </div>
+        <div id="tickets-grid" class="tickets-grid"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="heading-compare">
+        <div class="panel-header">
+          <h2 id="heading-compare">Cross-Run Comparison</h2>
+          <span id="compare-count" class="count-chip">0</span>
+        </div>
+        <div class="table-wrap">
+          <table class="compare-table" aria-label="Cross-run comparison metrics">
+            <thead>
+              <tr>
+                <th scope="col">Run / Variant</th>
+                <th scope="col">Mode</th>
+                <th scope="col" class="num">N</th>
+                <th scope="col" class="num">Pass</th>
+                <th scope="col" class="num">Tokens</th>
+                <th scope="col" class="num">Time</th>
+                <th scope="col">Health</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

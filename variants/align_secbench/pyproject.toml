@@ -1,0 +1,10 @@
+[project]
+name = "alignguard"
+version = "0.2.0"
+description = "Frontier AI Agent Sandbox, CoT Monitor & RLHF Alignment-Eval Gatekeeper"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+norecursedirs = [".*", "build", "dist", "venv", ".venv", "__pycache__"]

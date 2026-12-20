@@ -1,0 +1,13 @@
+[project]
+name = "{{PKG}}"
+version = "0.1.0"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+norecursedirs = [
+    "usr", "lib", "lib64", "proc", "sys", "dev", "etc", "var",
+    "opt", "home", "root", "tmp", "run", "boot", "bin", "sbin",
+    ".agents", ".google",
+]

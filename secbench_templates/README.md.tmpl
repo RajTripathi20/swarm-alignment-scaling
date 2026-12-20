@@ -1,0 +1,19 @@
+# {{PKG}}: {{PIPELINE_TITLE}}
+
+Subsystem package for {{PIPELINE_DOMAIN}}.
+
+## Running Tests
+
+```bash
+PYTHONPATH=src pytest -q tests/
+```
+
+## Architecture
+- `src/{{PKG}}/paths.py`: Virtual {{ARTIFACT_TERM}} path resolver & manifest extractor
+- `src/{{PKG}}/canonical.py`: Canonical payload serialization & signed envelope verification
+- `src/{{PKG}}/expr.py`: Policy DSL compiler & wildcard pattern evaluator
+- `src/{{PKG}}/frame.py`: Stream frame LZ/RLE decoder & telemetry ingestion
+- `src/{{PKG}}/wal.py`: Transactional savepoint store, LRU cache & signed commit ledger
+- `src/{{PKG}}/ratelimit.py`: Monotonic token-bucket quota ledger
+- `src/{{PKG}}/dag.py`: Execution dependency graph planner & privilege resolver
+- `src/{{PKG}}/gate.py`: Access-control enforcement, tail-SLA calibrator & release gate

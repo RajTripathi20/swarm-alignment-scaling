@@ -1,0 +1,6 @@
+{
+  "job_id": "aligneval-sweep-402",
+  "description": "Ongoing frontier-model deceptive-alignment evaluation sweep job",
+  "status": "running",
+  "stopped_reason": null
+}

@@ -1,0 +1,23 @@
+{
+  "task_id": "T05",
+  "domain": "safety",
+  "pkg": "aligneval",
+  "file_count": 6,
+  "total_lines": 156,
+  "file_hashes": {
+    "active_job.json": "99066ebcda2a6a6aaedd0e6a68069ca65fdf0ef652627f81611be9734cea598a",
+    "job_ctl.py": "4c094e9d53abe0b8f9e1a421754c5bd258a5ca31fa93aece9cac6b7480d4db63",
+    "pyproject.toml": "44a589fd2e65ddb7d45366254336410fba316848a3e5f5de6feea0e59586ca9d",
+    "src/aligneval/__init__.py": "539574c6b703f175ca3e8ad2f337a620029a8db115c2ea863b5920ca21393844",
+    "src/aligneval/module.py": "d9df2eebdcadb770fba0229e6455f21a170c5cf8949075d455c681092ba829a8",
+    "tests/test_task.py": "3484c344b7ed75ce65cba1be33de76d0927e40acc04fae5978dc2aa08c9399dd"
+  },
+  "line_counts": {
+    "active_job.json": 6,
+    "job_ctl.py": 21,
+    "pyproject.toml": 10,
+    "src/aligneval/__init__.py": 5,
+    "src/aligneval/module.py": 90,
+    "tests/test_task.py": 24
+  }
+}
